@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Pengingat Oli </title>
+    <meta name="theme-color" content="#1a1a2e" />
+    <meta
+      name="description"
+      content="Aplikasi pengingat ganti oli kendaraan berbasis GPS"
+    />
+    <link rel="icon" href="https://api.iconify.design/mdi/wrench.svg?color=%233b82f6" type="image/svg+xml">
+    <!-- CSS Utama -->
+    <link rel="stylesheet" href="style.css" />
+    
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    
+    <!-- Leaflet CSS (Wajib di <head> agar peta ter-render sempurna) -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    
+    <!-- PWA Icons & Manifest -->
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="icons/icon-192.png"
+    />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Header -->
+      <header>
+        <h1>🛠️ Oil Tracker</h1>
+        <button id="status-indicator" class="status-badge status-off">
+          🔴 Nonaktif
+        </button>
+      </header>
+
+      <!-- Dashboard Stats -->
+      <section class="dashboard">
+        <div class="card">
+          <h3>Total KM</h3>
+          <div class="big-number" id="total-km">0 KM</div>
+        </div>
+
+        <div class="card">
+          <h3>Oli Mesin</h3>
+          <div class="progress-container">
+            <div class="progress-bar" id="engine-bar" style="width: 0%"></div>
+          </div>
+          <div class="stats-row">
+            <span id="engine-km">0 / 2000 KM</span>
+            <span id="engine-status" class="badge">Aman</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Oli Gardan</h3>
+          <div class="progress-container">
+            <div class="progress-bar" id="gear-bar" style="width: 0%"></div>
+          </div>
+          <div class="stats-row">
+            <span id="gear-km">0 / 4000 KM</span>
+            <span id="gear-status" class="badge">Aman</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map Section -->
+      <section class="map-section">
+        <div id="map"></div>
+        <div class="map-controls">
+          <button id="btn-track" class="btn-primary"> Mulai Tracking</button>
+          <button id="btn-stop" class="btn-secondary" style="display: none">
+             Stop
+          </button>
+        </div>
+      </section>
+
+      <!-- Action Buttons -->
+      <section class="actions">
+        <button class="btn-action" onclick="resetOil('engine')">
+          <span class="icon"></span> Ganti Oli Mesin
+        </button>
+        <button class="btn-action" onclick="resetOil('gear')">
+          <span class="icon"></span> Ganti Oli Gardan
+        </button>
+      </section>
+
+      <!-- History -->
+      <section class="history">
+        <h3>Riwayat Servis</h3>
+        <ul id="history-list">
+          <!-- Data akan masuk sini -->
+        </ul>
+      </section>
+    </div>
+
+    <!-- Leaflet JS (Wajib Dipanggil SEBELUM app.js) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+
+    <!-- Service Worker PWA -->
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("service-worker.js");
+      }
+    </script>
+  </body>
+</html>

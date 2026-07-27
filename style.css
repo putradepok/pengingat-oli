@@ -1,0 +1,232 @@
+:root {
+    --bg-color: #1a1a2e;
+    --card-bg: #16213e;
+    --text-color: #e94560;
+    --text-light: #ffffff;
+    --accent: #0f3460;
+    --success: #2ecc71;
+    --warning: #f1c40f;
+    --danger: #e74c3c;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', sans-serif; 
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-light);
+    padding-bottom: 80px;
+}
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+h1 { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+}
+
+/* Status Badge / Button Indicator Toggle */
+.status-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.status-badge:active {
+    transform: scale(0.95);
+}
+
+/* Status Nyala (Aktif) */
+.status-badge.status-on {
+    background: var(--success);
+    color: #000;
+    box-shadow: 0 0 10px rgba(46, 204, 113, 0.4);
+}
+
+/* Status Mati (Nonaktif) */
+.status-badge.status-off {
+    background: #7f8c8d;
+    color: #ffffff;
+}
+
+/* Status Sedang Tracking (Kuning) */
+.status-badge.status-tracking {
+    background: var(--warning);
+    color: #000;
+    box-shadow: 0 0 10px rgba(241, 196, 15, 0.4);
+}
+
+/* Dashboard Cards */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.big-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin: 10px 0;
+}
+
+.progress-container {
+    height: 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 5px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--text-color);
+    transition: width 0.5s ease, background 0.3s ease;
+}
+
+/* Dynamic Progress Bar Colors */
+.bar-safe { background: var(--success) !important; }
+.bar-warn { background: var(--warning) !important; }
+.bar-danger { background: var(--danger) !important; }
+
+.stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* Badge Background & Text Colors */
+.badge.status-safe { 
+    background: rgba(46, 204, 113, 0.15); 
+    border: 1px solid var(--success); 
+    color: var(--success); 
+}
+.badge.status-warn { 
+    background: rgba(241, 196, 15, 0.15); 
+    border: 1px solid var(--warning); 
+    color: var(--warning); 
+}
+.badge.status-danger { 
+    background: rgba(231, 76, 60, 0.15); 
+    border: 1px solid var(--danger); 
+    color: var(--danger); 
+}
+
+/* Map Section */
+.map-section {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+#map {
+    height: 300px;
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden; /* Mencegah elemen error Google Maps meluber keluar */
+    z-index: 1;      /* Memastikan urutan layer tetap aman */
+}
+
+.map-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+/* Buttons */
+.btn-primary, .btn-secondary, .btn-action {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: transform 0.1s, opacity 0.2s;
+}
+
+.btn-primary { background: var(--text-color); color: white; }
+.btn-secondary { background: #555; color: white; }
+.btn-action { 
+    background: var(--accent); 
+    color: white; 
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-primary:active, .btn-secondary:active, .btn-action:active { 
+    transform: scale(0.98); 
+}
+
+/* History */
+.history {
+    background: var(--card-bg);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.history h3 { 
+    margin-bottom: 10px; 
+    font-size: 1.1rem; 
+}
+
+#history-list {
+    list-style: none;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+#history-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.9rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+#history-list li:last-child {
+    border-bottom: none;
+}
