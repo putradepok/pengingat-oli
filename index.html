@@ -6,28 +6,39 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <title>Pengingat Oli </title>
+    <title>Pengingat Oli</title>
     <meta name="theme-color" content="#1a1a2e" />
     <meta
       name="description"
       content="Aplikasi pengingat ganti oli kendaraan berbasis GPS"
     />
-    <link rel="icon" href="https://api.iconify.design/mdi/wrench.svg?color=%233b82f6" type="image/svg+xml">
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="192x192"
+      href="icons/icon-192.png"
+    />
+    <link rel="apple-touch-icon" href="icons/icon-512.png" />
+    <link
+      rel="icon"
+      href="https://api.iconify.design/mdi/wrench.svg?color=%233b82f6"
+      type="image/svg+xml"
+    />
     <!-- CSS Utama -->
     <link rel="stylesheet" href="style.css" />
-    
+
     <!-- Google Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
       rel="stylesheet"
     />
-    
+
     <!-- Leaflet CSS (Wajib di <head> agar peta ter-render sempurna) -->
     <link
       rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     />
-    
+
     <!-- PWA Icons & Manifest -->
     <link
       rel="icon"
@@ -82,9 +93,9 @@
       <section class="map-section">
         <div id="map"></div>
         <div class="map-controls">
-          <button id="btn-track" class="btn-primary"> Mulai Tracking</button>
+          <button id="btn-track" class="btn-primary">Mulai Tracking</button>
           <button id="btn-stop" class="btn-secondary" style="display: none">
-             Stop
+            Stop
           </button>
         </div>
       </section>
