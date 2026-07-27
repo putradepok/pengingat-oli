@@ -1,20 +1,24 @@
 {
-  "name": "Oil Tracker",
   "short_name": "OilTracker",
-  "start_url": "/oil-reminder-app/index.html",
-  "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#1a1a2e",
+  "name": "Oil Tracker - Pengingat Ganti Oli",
+  "description": "Aplikasi pengingat ganti oli kendaraan berbasis GPS",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "https://api.iconify.design/mdi/wrench.png?width=192&height=192&color=%233b82f6",
+      "type": "image/png",
       "sizes": "192x192",
-      "type": "image/png"
+      "purpose": "any maskable"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "https://api.iconify.design/mdi/wrench.png?width=512&height=512&color=%233b82f6",
+      "type": "image/png",
       "sizes": "512x512",
-      "type": "image/png"
+      "purpose": "any maskable"
     }
-  ]
+  ],
+  "start_url": "/",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "display": "standalone",
+  "orientation": "portrait"
 }
